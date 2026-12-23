@@ -1,0 +1,42 @@
+# Yakimo guide
+
+## Try the demo
+
+From this repository's root, copy the intentionally broken Python example into a fresh Git repository. This needs Python 3 and Git.
+
+```sh
+plugin="$PWD/plugins/yakimo"
+work=$(mktemp -d)
+cp -R demo/. "$work/"
+cd "$work"
+git init -q
+git add .
+git -c user.name=Demo -c user.email=demo@example.invalid commit -qm "Demo baseline"
+python3 -m unittest
+claude --plugin-dir "$plugin" -- "/yakimo:yak-bug-fix $(cat issue.txt)"
+```
+
+The initial test covers exact minutes and should pass. After the workflow finishes, inspect the new test and the production change. Exit Claude Code and run the following in the same shell.
+
+```sh
+git status --short
+git diff
+python3 -m unittest
+python3 -c 'from billing import minutes; assert [minutes(n) for n in (0, 1, 60, 61)] == [0, 1, 1, 2]'
+```
+
+## What happens
+
+1. **Investigate** checks the working tree and traces the reported behavior.
+2. **Reproduce** adds a regression in one test file and runs it. The workflow expects an assertion failure with exit code 1.
+3. **Diagnose** uses the observed failure to narrow down the cause.
+4. **Repair** changes production code while keeping the regression intact.
+5. **Verify** reviews the diff and reruns the original command. The workflow checks the reported test path, SHA-256 checksum, command, exit code and test counts.
+
+Each phase uses a separate agent and consumes your Claude usage allowance. A blocked phase stops the sequence. Partial edits remain in the checkout. Review them before starting again. Check the workflow's completion in `/workflows` even if the CLI exits successfully.
+
+The final status `local_pass_reported_only` describes agent-reported evidence. Review the diff, run tests independently and check the user-facing behavior. A unit test alone cannot confirm a UI fix. Command format checks do not sandbox repository code. Use normal permission checks and an isolated environment for unfamiliar code.
+
+## Test the workflow logic
+
+From this repository's root with Node.js 20 or later, run `node --test test/workflow.mjs`. The tests use mock agent responses and do not call Claude.

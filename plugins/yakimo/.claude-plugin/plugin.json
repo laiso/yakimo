@@ -1,0 +1,8 @@
+{
+  "name": "yakimo",
+  "version": "0.1.0",
+  "description": "Investigate, reproduce, diagnose, repair and independently verify a bug from its issue text.",
+  "author": {"name": "laiso"},
+  "repository": "https://github.com/laiso/yakimo",
+  "license": "MIT"
+}

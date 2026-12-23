@@ -1,0 +1,12 @@
+{
+  "name": "yakimo",
+  "description": "Issue-driven bug fixing for Claude Code.",
+  "owner": {"name": "laiso"},
+  "plugins": [
+    {
+      "name": "yakimo",
+      "source": "./plugins/yakimo",
+      "description": "Run a five-phase bug fix from an issue and a clean checkout."
+    }
+  ]
+}

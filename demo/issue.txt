@@ -1,0 +1,1 @@
+Billing rounds partial minutes down. For example, 61 seconds costs one minute, but it should cost two. Bill every started minute for nonnegative integer seconds. Zero seconds should stay free.
