@@ -14,4 +14,4 @@ The [distributed workflow](../../../plugins/yakimo/workflows/cognitive-writing.j
 | §4 Reread | Manual. Start a new session, retain both run directories and compare hashes, versions, flags and recommendations. |
 | §5 Publishing | Out of scope, including PR comments, rewrites and suggested replacement prose. |
 
-Follow the [setup and verification guide](../../../COGNITIVE.md) before adoption.
+Follow the [setup and verification guide](../../../docs/cognitive-writing.md) before adoption.

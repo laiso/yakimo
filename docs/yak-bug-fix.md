@@ -1,4 +1,4 @@
-# Yakimo guide
+# Try the bug-fix workflow
 
 ## Try the demo
 
@@ -39,7 +39,7 @@ The final status `local_pass_reported_only` describes agent-reported evidence. M
 
 ## Bake a local playbook
 
-Run `/yakimo:bake docs/checks.md` to draft a workflow and a review note in `baked/`. Review and test the draft in isolation before copying it into `.claude/workflows/`. [Setup and review steps](BAKE.md)
+Run `/yakimo:bake docs/checks.md` to draft a workflow and a review note in `baked/`. Review and test the draft in isolation before copying it into `.claude/workflows/`. [Setup and review steps](bake.md)
 
 ## Test the workflow logic
 

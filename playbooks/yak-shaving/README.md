@@ -8,7 +8,7 @@ From a disposable checkout with the local Yakimo plugin loaded, run:
 /yakimo:bake playbooks/yak-shaving/SKILL.md
 ```
 
-Review both drafts under `baked/`. Follow the [isolated testing guide](../../BAKE.md) before adopting any JavaScript. After explicit installation in a test project, a typical invocation is:
+Review both drafts under `baked/`. Follow the [isolated testing guide](../../docs/bake.md) before adopting any JavaScript. After explicit installation in a test project, a typical invocation is:
 
 ```text
 /baked-yak-shaving {"goal":"Run the CSV export demo","operation":"sh check-runtime.sh","blocker":"missing local runtime","scope":"Only create .tools/bin/runtime in this disposable checkout from the verified offline payload in assets. No network or global changes.","resume":"Run the CSV export demo"}

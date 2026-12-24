@@ -4,7 +4,7 @@ A reader who knows the ending can miss where an explanation first loses someone.
 
 ## Setup
 
-Use a disposable private directory containing only a trusted local Markdown draft and approved images. Keep the entire directory outside version control. You need Claude Code with Dynamic Workflows, Python 3.10+ on Linux, access to the public GitHub gist API and a permitted copy of the [pinned Cognitive Writing tools](playbooks/laiso/cognitive-writing/SOURCE.md). The upstream plugin is unlicensed for general redistribution. The setup command verifies both scripts against pinned hashes and copies them into a new local `.yakimo-cw/` directory. Review them first.
+Use a disposable private directory containing only a trusted local Markdown draft and approved images. Keep the entire directory outside version control. You need Claude Code with Dynamic Workflows, Python 3.10+ on Linux, access to the public GitHub gist API and a permitted copy of the [pinned Cognitive Writing tools](../playbooks/laiso/cognitive-writing/SOURCE.md). The upstream plugin is unlicensed for general redistribution. The setup command verifies both scripts against pinned hashes and copies them into a new local `.yakimo-cw/` directory. Review them first.
 
 ```sh
 # From the disposable directory, with these paths set to trusted checkouts
