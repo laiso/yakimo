@@ -59,6 +59,8 @@ const call = async (prompt, label, schema) => {
   try { return await agent(prompt, { label, phase: label, schema }) } catch (e) { return { error: String(e?.message ?? e) } }
 }
 const dead = r => !r ? 'the agent returned nothing (skipped, cancelled or failed)' : r.error ? `the agent failed: ${r.error}` : null
+// Paths are compared as strings, so reject relative, empty, "." and ".." segments.
+const exact = p => text(p) && p.startsWith('/') && p !== '/' && !/\/(\/|\.{1,2}(\/|$))/.test(p)
 const runProblem = r => dead(r)
   || (r.outcome !== 'ran' && `the check was not run (${r.outcome}): ${r.reason}`)
   || (r.command !== contract.operation && 'the executed command is not literally the contracted operation')
@@ -66,7 +68,7 @@ const runProblem = r => dead(r)
   || (!Number.isInteger(r.exitCode) && 'no exit code was observed')
   || (!text(r.output) && 'the check produced no output to use as evidence')
   || (!(text(r.cwd) && text(r.inspection)) && 'the directory or safety inspection is missing')
-  || (!(Array.isArray(r.checkFiles) && r.checkFiles.every(f => text(f.path) && /^[0-9a-f]{64}$/.test(f.sha256))) && 'the check file digests are missing or malformed')
+  || (!(Array.isArray(r.checkFiles) && r.checkFiles.every(f => exact(f.path) && /^[0-9a-f]{64}$/.test(f.sha256))) && 'the check file paths or digests are missing or malformed')
   || null
 const norm = p => p.length > 1 ? p.replace(/\/+$/, '') : p
 
@@ -94,7 +96,7 @@ const planProblem = dead(plan)
   || (plan.withinScope !== true && 'the remedy is not confirmed to be within scope')
   || (!['cause', 'ruledOut', 'evidence', 'remedy', 'rollback'].every(k => text(plan[k])) && 'the diagnosis lacks a cause, evidence, remedy or rollback')
   || (!(Array.isArray(plan.paths) && plan.paths.length) && 'the remedy names no affected paths')
-  || (!plan.paths.every(p => text(p) && /^\/[^/]/.test(p) && !/\/\.{1,2}(\/|$)/.test(p)) && 'the affected paths are not exact absolute paths')
+  || (!plan.paths.every(exact) && 'the affected paths are not exact absolute paths')
   || (plan.paths.some(p => checkPaths.some(f => f === norm(p) || f.startsWith(`${norm(p)}/`))) && 'the remedy would alter the check or its inputs')
   || null
 if (planProblem) return stop('diagnose', planProblem, untouched)

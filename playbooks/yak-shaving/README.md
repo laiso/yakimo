@@ -20,7 +20,7 @@ A successful handoff means the check passed. It leaves the original task pending
 
 ## Reviewed example
 
-The adjacent `baked/` directory contains the unmodified output of one compilation. It is outside the plugin and inactive. Its companion note describes the state at generation time. The mock suite runs that specific reviewed script with fake agents and no shell access through the harness. From the repository root run `node --test playbooks/yak-shaving/mock.test.mjs`. Review regenerated scripts before executing them, even in a test harness.
+The adjacent `baked/` directory contains the output of one compilation, with a later reviewed fix to path validation. It is outside the plugin and inactive. Its companion note describes the state at generation time. The mock suite runs that specific reviewed script with fake agents and no shell access through the harness. From the repository root run `node --test playbooks/yak-shaving/mock.test.mjs`. Review regenerated scripts before executing them, even in a test harness.
 
 ## Checking the handoff
 

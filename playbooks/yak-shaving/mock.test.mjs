@@ -31,7 +31,7 @@ test('no detour if clear',async()=>{
 for(const args of ['{}','not json',JSON.stringify({...contract,goal:''}),JSON.stringify({...contract,extra:true})])test('invalid contract '+args.length,async()=>{
  const {result,seen}=await sim(-1,null,args);assert.equal(result.status,'blocked');assert.equal(seen.length,0)
 })
-for(const [i,patch] of [[0,null],[1,null],[2,null],[3,null],[0,{runs:2}],[0,{output:'unrelated'}],[1,{paths:['/src/check.sh']}],[1,{withinScope:false}],[1,{outcome:'another_prerequisite'}],[1,{rollback:''}],[2,{ranOperation:true}],[2,{changed:[]}],[2,{outcome:'partial'}],[2,{changed:[{path:'/elsewhere'}]}],[3,{command:'fake'}],[3,{cwd:'/other'}],[3,{exitCode:127}],[3,{checkFiles:[]}],[3,{output:contract.blocker}],[3,{scopeClean:false}],[3,{unplannedPaths:['unexpected']}]]){
+for(const [i,patch] of [[0,null],[1,null],[2,null],[3,null],[0,{runs:2}],[0,{output:'unrelated'}],[1,{paths:['/src/check.sh']}],[1,{paths:['/src//check.sh']}],[0,{checkFiles:[{path:'check.sh',sha256:'a'.repeat(64)}]}],[0,{checkFiles:[{path:'/src/../src/check.sh',sha256:'a'.repeat(64)}]}],[1,{withinScope:false}],[1,{outcome:'another_prerequisite'}],[1,{rollback:''}],[2,{ranOperation:true}],[2,{changed:[]}],[2,{outcome:'partial'}],[2,{changed:[{path:'/elsewhere'}]}],[3,{command:'fake'}],[3,{cwd:'/other'}],[3,{exitCode:127}],[3,{checkFiles:[]}],[3,{output:contract.blocker}],[3,{scopeClean:false}],[3,{unplannedPaths:['unexpected']}]]){
  test('stop '+i+JSON.stringify(patch),async()=>{
   const {result,seen}=await sim(i,patch)
   assert.equal(result.status,'blocked');assert.equal(seen.length,i+1);assert.ok(result.reason)

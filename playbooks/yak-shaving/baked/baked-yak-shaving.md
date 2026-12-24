@@ -88,7 +88,7 @@ The script has no shell or filesystem access, so even the hard comparisons rest 
 - The whole string must be the JSON object. JSON embedded in surrounding prose is rejected, and so are unknown fields, so that an extra constraint is never silently ignored. An already parsed object is also accepted, in case the runtime parses `args`.
 - Output longer than about 6000 characters is returned as a verbatim excerpt. The agent still searches the full output for the signature.
 - Digest checks are an addition to the source. They cover at most 10 check files. A plan may name at most 20 paths.
-- Paths must be absolute POSIX paths. Native Windows paths are blocked.
+- Planned paths and check file paths must be absolute POSIX paths without `//`, `.` or `..` segments, because they are compared as strings. Native Windows paths are blocked.
 - A directory may be planned as one entry only if it is created or deleted whole. The files inside it are then not compared individually.
 - "Same environment" means a fresh agent in the same session with no variables added. The environment is not compared.
 - A check that succeeds silently can never be reported as `recovered`. Choose an operation that prints something.
