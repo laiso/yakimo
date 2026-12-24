@@ -16,6 +16,8 @@ The install command requires Claude Code v2.1.275 or later. On Pro, enable Dynam
 /yakimo:yak-bug-fix Billing rounds 61 seconds down to one minute. Bill each started minute.
 ```
 
+Use [`/yakimo:cognitive-writing`](COGNITIVE.md) to review a Markdown draft in reading order. It requires separately obtained Cognitive Writing tools.
+
 Check `/workflows` for the result. A stopped run can leave partial edits. Review the diff and rerun the tests before merging. [Demo, checks and limitations](GUIDE.md)
 
 With the [local plugin](BAKE.md), `/yakimo:bake` turns a playbook or `SKILL.md` into a draft workflow and review notes in `baked/`. You decide when to install it.
