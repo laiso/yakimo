@@ -20,6 +20,8 @@ Check `/workflows` for the result. A stopped run can leave partial edits. Review
 
 With the [local plugin](BAKE.md), `/yakimo:bake` turns a playbook or `SKILL.md` into a draft workflow and review notes in `baked/`. You decide when to install it.
 
+Use [`/yakimo:review-fix-chain`](REVIEW.md) for a bounded review of named files. Each reviewer fixes serious issues and runs the tests. A new reviewer then checks the current code.
+
 ## Early results
 
 The pstack playbook asks the lead agent to delegate investigation and repair. Did that happen in practice?
