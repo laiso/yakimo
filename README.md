@@ -18,6 +18,8 @@ The install command requires Claude Code v2.1.275 or later. On Pro, enable Dynam
 
 Check `/workflows` for the result. A stopped run can leave partial edits. Review the diff and rerun the tests before merging. [Demo, checks and limitations](GUIDE.md)
 
+For local development, [bake a playbook](BAKE.md) with `/yakimo:bake` and review the draft before adoption.
+
 ## Early results
 
 The pstack playbook asks the lead agent to delegate investigation and repair. Did that happen in practice?
