@@ -35,8 +35,16 @@ python3 -c 'from billing import minutes; assert [minutes(n) for n in (0, 1, 60, 
 
 Each phase uses a separate agent and consumes your Claude usage allowance. A blocked phase stops the sequence. Partial edits remain in the checkout. Review them before starting again. Check the workflow's completion in `/workflows` even if the CLI exits successfully.
 
-The final status `local_pass_reported_only` describes agent-reported evidence. Review the diff, run tests independently and check the user-facing behavior. A unit test alone cannot confirm a UI fix. Command format checks do not sandbox repository code. Use normal permission checks and an isolated environment for unfamiliar code.
+The final status `local_pass_reported_only` describes agent-reported evidence. Matching test counts alone cannot tell you whether the specific failing test passed or was skipped. Review the diff, run tests independently and check the user-facing behavior. A unit test alone cannot confirm a UI fix. Command format checks do not sandbox repository code. Use normal permission checks and an isolated environment for unfamiliar code.
 
 ## Test the workflow logic
 
 From this repository's root with Node.js 20 or later, run `node --test test/workflow.mjs`. The tests use mock agent responses and do not call Claude.
+
+## Experiment details
+
+**Expensify.** We compared three earlier runs of `/pstack:poteto-mode` (pstack 0.15.51) with three runs of `/yakimo:yak-bug-fix` on [one SWE-Lancer task](https://github.com/laiso/ts-bench/blob/dcf7d44fa47f05a2849090e5e16fe67e8af96eff/data/v2-top-reward-tasks.json#L691). The Unhold option disappeared after partial approval offline. Both groups used the same issue text and container image, Claude Code 2.1.355, and Opus 5.5 at xhigh effort. We checked each patch separately with a UI replay and the same regression test.
+
+For pstack we used Claude Code’s subagent count. For Yakimo we counted distinct subagent IDs in the workflow logs. Runtime covers the CLI session, excluding setup and grading. Output tokens include all models in the session. The runs differed in timing, prompts, and cache state, so the comparison cannot isolate the cost of delegation.
+
+**Requests.** For SWE-bench Verified task [`psf__requests-6028`](https://github.com/psf/requests/pull/6028), we checked each Yakimo patch against two upstream regression cases and three existing tests. These results cover individual issues only.
