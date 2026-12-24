@@ -37,9 +37,13 @@ Each phase uses a separate agent and consumes your Claude usage allowance. A blo
 
 The final status `local_pass_reported_only` describes agent-reported evidence. Matching test counts alone cannot tell you whether the specific failing test passed or was skipped. Review the diff, run tests independently and check the user-facing behavior. A unit test alone cannot confirm a UI fix. Command format checks do not sandbox repository code. Use normal permission checks and an isolated environment for unfamiliar code.
 
+## Bake a local playbook
+
+Run `/yakimo:bake docs/checks.md` to draft a workflow and a review note in `baked/`. Review and test the draft in isolation before copying it into `.claude/workflows/`. [Setup and review steps](BAKE.md)
+
 ## Test the workflow logic
 
-From this repository's root with Node.js 20 or later, run `node --test test/workflow.mjs`. The tests use mock agent responses and do not call Claude.
+From this repository's root with Node.js 20 or later, run `node --test test/*.mjs`. These offline tests cover the hand-written workflow, skill metadata and draft checker.
 
 ## Experiment details
 
